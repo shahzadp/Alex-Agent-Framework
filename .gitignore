@@ -1,0 +1,6 @@
+*.apk
+*.aab
+*.jks
+keystore.properties
+local.properties
+.DS_Store
