@@ -53,18 +53,24 @@ blocked, **do not retry it as-is** - redirect to `D:\dev` and run again.
   dev server.
 - The artifact sent to the phone / deployed is the **exact** artifact published.
   Rebuild after any change and resend; never publish a stale APK.
+- A Tinydroid debug smoke test is required for Android projects before the
+  release build is sent to the phone, but never replaces release verification.
 
 ## 4. Android test-and-release loop (non-negotiable)
 
 1. Bump `versionCode` and `versionName` in `app/build.gradle.kts` when releasing.
 2. `.\gradlew.bat :app:assembleRelease` - verify `BUILD SUCCESSFUL`.
-3. Send the built APK to the itel S25 via KDE Connect:
+3. Run `scripts\tinydroid-smoke.ps1` (Tinydroid on the debug build) and check
+   the screenshot and `result.txt` for crashes or blank screens. Setup and
+   limits: `WORKFLOWS/tinydroid-smoke.md`. Personal/noncommercial use only
+   (PolyForm Noncommercial 1.0.0); no CI or automated farm use.
+4. Send the built APK to the itel S25 via KDE Connect:
    `kdeconnect-cli -d 3c554be583dc4c8cab3e1acefb2887b6 --share <apk-path>`
    (`scripts/send-apk-to-phone.ps1` wraps this).
-4. **Wait for the owner's explicit confirmation** that the app looks and works
+5. **Wait for the owner's explicit confirmation** that the app looks and works
    correctly. Do not push, tag or publish before that.
-5. Fix anything reported, rebuild and resend; repeat until confirmed.
-6. Only then: commit, `git push origin main`, `git tag vX.Y`,
+6. Fix anything reported, rebuild and resend; repeat until confirmed.
+7. Only then: commit, `git push origin main`, `git tag vX.Y`,
    `git push origin vX.Y`, `gh release create vX.Y <same-apk>` with release notes,
    and verify the release is public with the APK uploaded.
 

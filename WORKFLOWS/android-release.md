@@ -30,7 +30,21 @@ new release (e.g. `versionCode = 48`, `versionName = "1.43"`).
 
 Record `Get-Item app\build\outputs\apk\release\app-release.apk | Select-Object FullName,Length,LastWriteTime`.
 
-### 3. Send to the phone for testing
+### 3. Tinydroid smoke test (mandatory, before the phone)
+
+Run the debug build through Tinydroid for a fast first pass:
+
+```powershell
+powershell -NoProfile -File scripts\tinydroid-smoke.ps1
+```
+
+Check the saved screenshot and `result.txt` in
+`D:\dev\Scratch\tinydroid-smoke\<project>-<timestamp>\`. Fix any crash,
+blank screen or error before continuing. See
+[`tinydroid-smoke.md`](tinydroid-smoke.md) for setup, limits and licensing.
+This complements, and never replaces, the release build or the phone check.
+
+### 4. Send to the phone for testing
 
 ```powershell
 kdeconnect-cli -d 3c554be583dc4c8cab3e1acefb2887b6 --share app\build\outputs\apk\release\app-release.apk
@@ -40,7 +54,7 @@ Or: `powershell -NoProfile -File D:\GitHub-Projects\Alex-Agent-Framework\scripts
 
 Tell the owner the APK was sent and what to check. **Stop here.**
 
-### 4. Wait for explicit confirmation
+### 5. Wait for explicit confirmation
 
 Do **not** commit, push, tag or publish until the owner replies that the build
 is good (or reports issues). If issues are reported:
@@ -48,9 +62,9 @@ is good (or reports issues). If issues are reported:
 1. Fix the root cause.
 2. Re-run `:app:assembleRelease`.
 3. Resend the new APK via KDE Connect.
-4. Repeat from step 3.
+4. Repeat from step 3 (smoke test), then step 4 (send to phone).
 
-### 5. Commit, push, tag
+### 6. Commit, push, tag
 
 ```powershell
 git status --short
@@ -61,7 +75,7 @@ git tag vX.Y
 git push origin vX.Y
 ```
 
-### 6. Publish the GitHub release with the exact tested APK
+### 7. Publish the GitHub release with the exact tested APK
 
 Write notes to a UTF-8 file first (avoids PowerShell quote mangling), then:
 
@@ -75,7 +89,7 @@ If the release already exists as a draft (e.g. an upload was interrupted):
 gh release upload vX.Y app/build/outputs/apk/release/app-release.apk --clobber
 ```
 
-### 7. Verify
+### 8. Verify
 
 ```powershell
 gh release view vX.Y --json tagName,name,isDraft,url,assets

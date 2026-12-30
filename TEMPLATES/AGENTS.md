@@ -19,7 +19,8 @@ Full framework: `D:\GitHub-Projects\Alex-Agent-Framework` (`UNIVERSAL_RULES.md`,
 3. **Verify the real build** - Android: `.\gradlew.bat :app:assembleRelease`
    (never debug only); web: production build + output checks. The tested artifact
    is the exact artifact that gets published.
-4. **Android test-before-publish loop** - build release APK -> send to the itel S25
+4. **Android test-before-publish loop** - run `scripts\tinydroid-smoke.ps1`
+   (Tinydroid debug smoke test) -> build release APK -> send to the itel S25
    with `kdeconnect-cli -d 3c554be583dc4c8cab3e1acefb2887b6 --share <apk>`
    -> wait for the owner's explicit confirmation -> fix/rebuild/resend if needed
    -> only then commit, push, tag `vX.Y` and publish via `gh release create`.
@@ -30,8 +31,9 @@ Full framework: `D:\GitHub-Projects\Alex-Agent-Framework` (`UNIVERSAL_RULES.md`,
    Web sites deploy via GitHub Pages from `main`; verify the Actions run and
    live URL.
 
-See `WORKFLOWS/android-release.md`, `WORKFLOWS/web-github-pages.md` and
-`WORKFLOWS/encoding-safety.md` in the framework repo for exact commands.
+See `WORKFLOWS/tinydroid-smoke.md`, `WORKFLOWS/android-release.md`,
+`WORKFLOWS/web-github-pages.md` and `WORKFLOWS/encoding-safety.md` in the
+framework repo for exact commands.
 
 ## Project-specific configuration
 
